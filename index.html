@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish & Shreya ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#050816,#0d1333,#171f4d);
+color:white;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+h2{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+p{
+line-height:1.8;
+max-width:700px;
+}
+
+button{
+background:#ff4fa3;
+border:none;
+padding:15px 25px;
+border-radius:40px;
+color:white;
+font-size:1rem;
+margin-top:25px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:20px;
+max-width:700px;
+margin:15px;
+backdrop-filter:blur(10px);
+}
+
+.memory{
+cursor:pointer;
+transition:0.3s;
+}
+
+.memory:hover{
+transform:scale(1.05);
+}
+
+.song{
+margin:10px;
+padding:15px;
+background:rgba(255,255,255,0.08);
+border-radius:15px;
+width:300px;
+}
+
+.bucket-item{
+background:rgba(255,255,255,0.08);
+padding:15px;
+margin:10px;
+border-radius:15px;
+width:320px;
+}
+
+#stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background-image:
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(white 1px,transparent 1px);
+background-size:80px 80px;
+background-position:0 0,40px 40px;
+animation:twinkle 8s linear infinite;
+opacity:0.4;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:.6;}
+100%{opacity:.2;}
+}
+
+.nextBtn{
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- PAGE 1 -->
+
+<section id="page1">
+
+<h1>❤️ Krish & Shreya ❤️</h1>
+
+<p>
+Welcome, Krish.
+</p>
+
+<br>
+
+<p>
+This isn't just a website.
+It's a little universe made only for you.
+</p>
+
+<br>
+
+<p>
+And every star inside it reminds me of us.
+</p>
+
+<button onclick="goToPage('page2')">
+Begin Journey ✨
+</button>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section id="page2" class="hidden">
+
+<h2>🌌 Our Story</h2>
+
+<div class="card memory"
+onclick="showMemory(
+'First I Love You',
+'The moment three words started meaning everything.'
+)">
+❤️ First I Love You
+</div>
+
+<div class="card memory"
+onclick="showMemory(
+'Garba Night',
+'One of my favorite nights because I got to spend it with you.'
+)">
+💃 Garba Night
+</div>
+
+<div class="card memory"
+onclick="showMemory(
+'Mysore Together',
+'Every place feels better when you are there.'
+)">
+🌆 Mysore Together
+</div>
+
+<div class="card memory"
+onclick="showMemory(
+'First Kiss',
+'A memory I will never stop smiling about.'
+)">
+💋 First Kiss
+</div>
+
+<div class="card memory"
+onclick="showMemory(
+'Every Day With You',
+'Any day spent with you automatically becomes a favorite day.'
+)">
+❤️ Every Day With You
+</div>
+
+<div id="memoryBox" class="card hidden"></div>
+
+<button class="nextBtn"
+onclick="goToPage('page3')">
+Continue ❤️
+</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section id="page3" class="hidden">
+
+<h2>🎵 Directioner Corner</h2>
+
+<p>
+If our relationship had a soundtrack,
+it would be these songs.
+</p>
+
+<br>
+
+<div class="song">
+🎶 Truly Madly Deeply
+</div>
+
+<div class="song">
+🎶 What A Feeling
+</div>
+
+<div class="song">
+🎶 Little Things
+</div>
+
+<div class="song">
+🎶 18
+</div>
+
+<div class="song">
+🎶 Habit
+</div>
+
+<div class="song">
+🎶 Side By Side
+</div>
+
+<div class="song">
+🎶 You & I
+</div>
+
+<br>
+
+<p>
+No matter how many songs I listen to,
+these will always remind me of us.
+</p>
+
+<button class="nextBtn"
+onclick="goToPage('page4')">
+Continue ❤️
+</button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section id="page4" class="hidden">
+
+<h2>📝 Future Bucket List</h2>
+
+<div class="bucket-item">
+🎤 Watch a Louis Tomlinson Concert Together
+</div>
+
+<div class="bucket-item">
+🇨🇭 Go To Switzerland Together
+</div>
+
+<div class="bucket-item">
+🏡 Live In The Same House
+</div>
+
+<div class="bucket-item">
+❤️ Be The Best Couple Ever
+</div>
+
+<div class="bucket-item">
+✨ Buy Everything We Dream Of
+</div>
+
+<button class="nextBtn"
+onclick="goToPage('page5')">
+Continue ❤️
+</button>
+
+</section>
+
+<script>
+
+function goToPage(page){
+
+document.querySelectorAll("section")
+.forEach(section=>{
+section.classList.add("hidden");
+});
+
+document.getElementById(page)
+.classList.remove("hidden");
+}
+
+function showMemory(title,message){
+
+let box =
+document.getElementById("memoryBox");
+
+box.classList.remove("hidden");
+
+box.innerHTML = `
+<h3>${title}</h3>
+<br>
+<p>${message}</p>
+`;
+}
+
+</script>
+<!-- PAGE 5 -->
+
+<section id="page5" class="hidden">
+
+<h2>🔒 2031 Time Capsule</h2>
+
+<p>
+Some words aren't meant to be opened today.
+</p>
+
+<br>
+
+<textarea
+id="shreyaLetter"
+placeholder="Write your letter here..."
+style="width:90%;max-width:700px;height:120px;padding:15px;border-radius:15px;">
+</textarea>
+
+<br>
+
+<div id="countdown"></div>
+
+<button onclick="goToPage('page6')">
+Continue ❤️
+</button>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section id="page6" class="hidden">
+
+<h2>🔐 Secret Room</h2>
+
+<p>
+Only one password can unlock this.
+</p>
+
+<br>
+
+<input
+id="password"
+type="password"
+placeholder="Enter Password"
+style="padding:15px;border-radius:15px;width:280px;">
+
+<br>
+
+<button onclick="checkPassword()">
+Unlock ❤️
+</button>
+
+<div id="wrongPass"></div>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section id="page7" class="hidden">
+
+<h2>💌 A Letter For You</h2>
+
+<div class="card">
+
+<p>
+
+Dear Krish,
+
+<br><br>
+
+Thank you for every laugh.
+
+Thank you for every memory.
+
+Thank you for every version of yourself you've shared with me.
+
+<br><br>
+
+Out of everyone in the world,
+
+my favorite person turned out to be you.
+
+<br><br>
+
+Your laugh.
+
+Your smile.
+
+Your dimples.
+
+Your caring nature.
+
+Your protective side.
+
+Your understanding heart.
+
+Everything about you.
+
+<br><br>
+
+I love you more than words can explain.
+
+<br><br>
+
+Love,
+
+<br>
+
+Shreya ❤️
+
+</p>
+
+</div>
+
+<button onclick="startReasons()">
+Open My Heart ❤️
+</button>
+
+</section>
+
+<!-- PAGE 8 -->
+
+<section id="page8" class="hidden">
+
+<h2>❤️ 100 Reasons I Love You ❤️</h2>
+
+<div class="card">
+
+<h3 id="reasonCounter">
+Reason 1 / 100
+</h3>
+
+<br>
+
+<p id="reasonText">
+Because your laugh is my favorite sound.
+</p>
+
+</div>
+
+<button onclick="nextReason()">
+Next Reason ❤️
+</button>
+
+</section>
+
+<!-- PAGE 9 -->
+
+<section id="page9" class="hidden">
+
+<h1>🌠</h1>
+
+<h2>
+
+Out of every version of my life,
+
+<br><br>
+
+my favorite one is the one where I met you.
+
+</h2>
+
+<br><br>
+
+<h1>
+❤️ Shreya & Krish ❤️
+</h1>
+
+<br>
+
+<p>
+Forever Loading...
+</p>
+
+</section>
+
+<script>
+
+function updateCountdown(){
+
+const target =
+new Date("September 5, 2031 00:00:00");
+
+const now =
+new Date();
+
+const diff =
+target - now;
+
+const days =
+Math.floor(diff/(1000*60*60*24));
+
+const countdown =
+document.getElementById("countdown");
+
+if(countdown){
+countdown.innerHTML =
+"⏳ Opens in " + days + " days";
+}
+}
+
+setInterval(updateCountdown,1000);
+
+function checkPassword(){
+
+let pass =
+document.getElementById("password").value;
+
+if(pass.toLowerCase() === "i love you cutie"){
+
+goToPage("page7");
+
+}else{
+
+document.getElementById("wrongPass").innerHTML =
+"<br>❌ Wrong Password Cutie";
+
+}
+}
+
+const reasons = [
+
+"Because your laugh is my favorite sound.",
+"Because your smile makes my day better.",
+"Because your dimples are adorable.",
+"Because you make me feel safe.",
+"Because you understand me.",
+"Because you care so deeply.",
+"Because you make ordinary days special.",
+"Because being with you feels like home.",
+"Because your hugs are different.",
+"Because your voice comforts me.",
+"Because you always make me smile.",
+"Because you're protective.",
+"Because you're kind.",
+"Because you're patient.",
+"Because you're thoughtful.",
+"Because you're my favorite person.",
+"Because you make me laugh.",
+"Because I trust you.",
+"Because you make me feel loved.",
+"Because you're my comfort person.",
+"Because every memory is better with you.",
+"Because every trip is better with you.",
+"Because every conversation matters.",
+"Because you're my sunshine.",
+"Because you're my cutie.",
+"Because you're my babyboy.",
+"Because you're my jaanu.",
+"Because you're my best friend.",
+"Because you listen to me.",
+"Because you believe in us.",
+"Because you support me.",
+"Because you're genuine.",
+"Because you're sweet.",
+"Because you never stop caring.",
+"Because you're strong.",
+"Because you're soft when it matters.",
+"Because you make me feel chosen.",
+"Because you're unforgettable.",
+"Because you're one of a kind.",
+"Because I admire you.",
+"Because you make the future exciting.",
+"Because you make distance easier.",
+"Because I miss you all the time.",
+"Because your happiness matters to me.",
+"Because your heart is beautiful.",
+"Because you make life brighter.",
+"Because you always try.",
+"Because you're worth every effort.",
+"Because you make me feel lucky.",
+"Because you're simply you."
+
+];
+
+while(reasons.length < 100){
+
+reasons.push(
+"Because I love every little thing about you."
+);
+
+}
+
+let currentReason = 0;
+
+function startReasons(){
+
+goToPage("page8");
+
+}
+
+function nextReason(){
+
+currentReason++;
+
+if(currentReason >= 100){
+
+goToPage("page9");
+return;
+}
+
+document.getElementById("reasonCounter")
+.innerHTML =
+"Reason " + (currentReason+1) + " / 100";
+
+document.getElementById("reasonText")
+.innerHTML =
+reasons[currentReason];
+
+}
+
+updateCountdown();
+
+</script>
+
+</body>
+</html>
